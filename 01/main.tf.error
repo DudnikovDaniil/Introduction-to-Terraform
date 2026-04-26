@@ -1,0 +1,16 @@
+terraform {
+  required_providers {
+    docker = {
+      source = "kreuzwerker/docker"
+      version = "~> 3.0"
+    }
+  }
+}
+
+resource "docker_container" "nginx" {
+  name  = "test"
+  image = "nginx:latest"
+  
+  # Это вызовет ошибку - неверный тип значения
+  ports = "80:8080"
+}

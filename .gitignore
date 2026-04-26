@@ -1,0 +1,13 @@
+# Секретные файлы
+*.json
+*.tfvars
+*.tfstate
+*.tfstate.*
+key.json
+
+# Папки
+.terraform/
+.terraform.lock.hcl
+
+# Логи
+*.log

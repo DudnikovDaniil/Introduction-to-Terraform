@@ -1,0 +1,18 @@
+#cloud-config
+package_upgrade: true
+packages:
+  - docker.io
+  - docker-compose
+runcmd:
+  - systemctl enable docker
+  - systemctl start docker
+  - usermod -aG docker ubuntu
+  - docker run -d 
+    --name mysql-wordpress 
+    -p 127.0.0.1:3306:3306 
+    -e MYSQL_ROOT_PASSWORD=${mysql_root_password}
+    -e MYSQL_DATABASE=wordpress
+    -e MYSQL_USER=wordpress
+    -e MYSQL_PASSWORD=${mysql_user_password}
+    -e MYSQL_ROOT_HOST='%'
+    mysql:8
